@@ -8,3 +8,5 @@ A spooky-funny first-person school chase game for tablets and keyboards. Collect
 - **Keyboard:** WASD or arrows, Shift to run, Space for a hall pass, 1 2 3 for power-ups.
 
 The whole game is one file, `index.html`. Scores and unlocked levels are saved in the player's own browser.
+
+Teacher mode uses the shared Teacher Pack from the arcade (`/games/teacher.js`). Free play stays the same unless a teacher starts a class session.
