@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="lga-seo" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Team Oliver's Classroom Adventure</title>
 <meta name="claude:search" content="Team Oliver's Classroom Adventure is a spooky-funny first-person school chase game for tablets and keyboards, with ten levels from the ground floor to a rooftop boss fight. Collect gold stars that open math, spelling, geography or science quizzes while a gym coach hunts you, getting faster with every wrong answer. It has hazards, power-ups, odd characters, original music and a high score board saved on the device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,8 +139,36 @@ h3{font-size:22px;font-weight:400;margin:0 0 8px}
 @media (max-height:520px){.board{padding:12px 16px}#pad button{min-height:48px;font-size:26px}p{font-size:18px}#levels button{min-height:76px}}
 </style>
 <script src="/games/info.js" defer></script>
+<title>Team Oliver Classroom Adventure | Free Online Game</title>
+<meta name="description" content="Grab gold stars, answer math, spelling, geography or science quizzes, and escape before Coach Tally catches you. Free school chase game online.">
+<link rel="canonical" href="https://jvea03.github.io/team-olivers-classroom-adventure/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Team Oliver Classroom Adventure | Free Online Game">
+<meta property="og:description" content="Grab gold stars, answer math, spelling, geography or science quizzes, and escape before Coach Tally catches you. Free school chase game online.">
+<meta property="og:url" content="https://jvea03.github.io/team-olivers-classroom-adventure/">
+<meta property="og:image" content="https://jvea03.github.io/games/art/team.webp">
+<meta property="og:image:alt" content="Team Oliver&#x27;s Classroom Adventure cover art">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team Oliver Classroom Adventure | Free Online Game">
+<meta name="twitter:description" content="Grab gold stars, answer math, spelling, geography or science quizzes, and escape before Coach Tally catches you. Free school chase game online.">
+<meta name="twitter:image" content="https://jvea03.github.io/games/art/team.webp">
+<meta name="twitter:image:alt" content="Team Oliver&#x27;s Classroom Adventure cover art">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Team Oliver's Classroom Adventure","description":"Grab gold stars, answer math, spelling, geography or science quizzes, and escape before Coach Tally catches you. Free school chase game online.","url":"https://jvea03.github.io/team-olivers-classroom-adventure/","image":"https://jvea03.github.io/games/art/team.webp","genre":"Educational","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","publisher":{"@type":"Organization","name":"The Little Guy Games"},"isAccessibleForFree":true,"playMode":"SinglePlayer"}</script>
+<style id="lga-landing-css">
+html.lga-seo,html.lga-seo body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+#lga-stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;transform:translateZ(0)}
+#lga-about{box-sizing:border-box;max-width:760px;margin:0 auto;padding:20px 16px 32px;font:600 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#14233f;background:#fff8e4}
+#lga-about h1,#lga-about h2{margin:0 0 8px;font-size:1.35rem;line-height:1.2}
+#lga-about p{margin:0 0 10px}
+#lga-about img{display:block;width:min(280px,100%);height:auto;border-radius:12px;margin:0 0 12px}
+#lga-about a{color:#1a5fae}
+</style>
 </head>
 <body>
+<div id="lga-stage">
+
 <canvas id="view"></canvas>
 <div id="danger"></div>
 <div id="hud" class="off">
@@ -1020,7 +1047,7 @@ function placeCast(){
 }
 function drawBag(){
   const key=bag.join();if(key===bagKey&&$('items').children.length)return;bagKey=key;
-  $('items').innerHTML=[0,1,2].map(i=>bag[i]?`<button data-i="${i}" aria-label="Use ${ITEMS[bag[i]][0]}"><img src="${ICON[bag[i]]}" alt=""></button>`:'<button disabled aria-label="Empty slot"></button>').join('');
+  $('items').innerHTML=[0,1,2].map(i=>bag[i]?`<button data-i="${i}" aria-label="Use ${ITEMS[bag[i]][0]}"><img src="${ICON[bag[i]]}" alt="Team Oliver&#x27;s Classroom Adventure"></button>`:'<button disabled aria-label="Empty slot"></button>').join('');
 }
 function useItem(i){
   const k=bag[i];if(state!=='play'||!k)return;
@@ -1653,8 +1680,8 @@ function usePass(){if(passes>0&&coach.active&&coach.frozen<=0&&state==='play'){p
 $('bpass').addEventListener('pointerdown',e=>{e.preventDefault();usePass()});
 $('bpass').addEventListener('click',e=>{if(e.detail===0)usePass()});
 for(const ev of ['pointerdown','click'])$('items').addEventListener(ev,e=>{const b=e.target.closest('button');if(!b||b.disabled||(ev==='click'&&e.detail))return;e.preventDefault();useItem(+b.dataset.i)});
-$('wcast').innerHTML=CAST.map(([k,n,d])=>`<div><img src="${ICON[k]}" alt=""><span><b>${n}</b>${d}</span></div>`).join('');
-$('witems').innerHTML=Object.entries(ITEMS).map(([k,[n,d]])=>`<div><img src="${ICON[k]}" alt=""><span><b>${n}</b>${d}</span></div>`).join('');
+$('wcast').innerHTML=CAST.map(([k,n,d])=>`<div><img src="${ICON[k]}" alt="Team Oliver&#x27;s Classroom Adventure"><span><b>${n}</b>${d}</span></div>`).join('');
+$('witems').innerHTML=Object.entries(ITEMS).map(([k,[n,d]])=>`<div><img src="${ICON[k]}" alt="Team Oliver&#x27;s Classroom Adventure"><span><b>${n}</b>${d}</span></div>`).join('');
 $('bwho').addEventListener('click',()=>{$('title').classList.add('hidden');$('who').classList.remove('hidden')});
 $('bback').addEventListener('click',()=>{$('who').classList.add('hidden');$('title').classList.remove('hidden')});
 function pause(){if(state!=='play')return;state='pause';runHeld=false;joy.id=look.id=null;$('joy').style.display='none';view.style.transform='';
@@ -1711,5 +1738,13 @@ function loop(t){
 resize();loadLevel(0);showMenu();requestAnimationFrame(loop);
 }
 </script>
+</div><!--lga-stage-->
+<section id="lga-about">
+<img src="https://jvea03.github.io/games/art/team.webp" alt="Team Oliver&#x27;s Classroom Adventure cover art" width="900" height="675">
+<h2>Team Oliver&#x27;s Classroom Adventure</h2>
+<p>Team Oliver&#x27;s Classroom Adventure is a spooky-funny school chase. After hours at Maple Hollow School, Coach Tally still wants his quiz finished. Find every gold star, answer a three-question quiz, then run for the exit across ten levels.</p>
+<p><strong>How to play:</strong> On a tablet, walk with the left thumb, look with the right thumb, and hold RUN to sprint. On a keyboard, move with WASD or arrows, hold Shift to run, press Space to pass, and use 1, 2 and 3 for power-ups. This game is built for a tablet or keyboard.</p>
+<p><a href="https://jvea03.github.io/games/">Back to the Little Guy Arcade</a></p>
+</section>
 </body>
 </html>
