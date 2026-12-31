@@ -1329,14 +1329,18 @@ const SCI=[[
  ['What is the hottest planet?','Venus','Mercury','Mars','Jupiter'],['Which pH is neutral?','7','0','3','14'],['Which blood cells carry oxygen?','Red cells','White cells','Platelets','T cells'],['What is the body’s largest organ?','Skin','Liver','Brain','Heart'],
  ['What shape is DNA?','Double helix','Cube','Sphere','Flat ring'],['Which particle has a negative charge?','Electron','Proton','Neutron','Photon'],['What are animals with backbones called?','Vertebrates','Invertebrates','Arthropods','Mollusks']]];
 const SUBJ={math:'Math',spell:'Spelling',geo:'Geography',sci:'Science',mix:'Mix'};
-let asked=[];
+let asked=[],TEAM_CLASS=null;
 function pickNew(list,id){let x;for(let i=0;i<30;i++){x=list[Math.random()*list.length|0];if(!asked.includes(id(x)))break}asked.push(id(x));if(asked.length>40)asked.shift();return x}
+function classMathL(L){if(!TEAM_CLASS)return L;return TEAM_CLASS.difficulty==='easy'?1:TEAM_CLASS.difficulty==='hard'?10:L}
 function ask(L,i){
-  const s=subject==='mix'?['math','spell','geo','sci'][Math.random()*4|0]:subject;
-  if(s==='math')return{...gen(L,i),s};
+  if(TEAM_CLASS&&TEAM_CLASS.custom&&TEAM_CLASS.custom.length){const f=pickNew(TEAM_CLASS.custom,w=>w.q);return{q:f.q,a:f.a,opts:f.opts?shuffle([...f.opts]):undefined,timed:i===2,s:f.s||'mix'}}
+  const locked=TEAM_CLASS&&TEAM_CLASS.subject&&TEAM_CLASS.subject!=='keep'?TEAM_CLASS.subject:subject;
+  const s=locked==='mix'?['math','spell','geo','sci'][Math.random()*4|0]:locked;
+  if(s==='math')return{...gen(classMathL(L),i),s};
   let t=L<3?0:L<8?1:2;if(t&&Math.random()<.3)t--;
+  if(TEAM_CLASS&&TEAM_CLASS.difficulty==='easy')t=0;if(TEAM_CLASS&&TEAM_CLASS.difficulty==='hard')t=2;
   let q,o;
-  if(s==='spell'){o=pickNew(WORDS[t],w=>w[0]);q='Which spelling is right?'}
+  if(s==='spell'){o=pickNew(TEAM_CLASS&&TEAM_CLASS.words&&TEAM_CLASS.words.length?TEAM_CLASS.words:WORDS[t],w=>w[0]);q='Which spelling is right?'}
   else if(s==='sci'){const f=pickNew(SCI[t],w=>w[0]);q=f[0];o=f.slice(1)}
   else{const k=Math.random();
     if(k<.45){const c=pickNew(CAPS[t],w=>'cap'+w[0]);q=`What is the capital of ${c[0]}?`;o=[c[1],...shuffle(CAPS[t].filter(x=>x!==c).map(x=>x[1])).slice(0,3)]}
@@ -1452,7 +1456,7 @@ function showQ(){
   $('qn').textContent=quiz.i+1;$('qtext').textContent=p.q+' =';$('qans').textContent='?';$('qfb').textContent='';
   $('quiz').classList.toggle('words',!!p.opts);$('qsub').textContent=SUBJ[p.s]+' quiz';quiz.shown=performance.now();
   if(p.opts){$('qtext').textContent=p.q;$('choices').innerHTML=p.opts.map(o=>`<button data-o="${o}">${o}</button>`).join('')}
-  quiz.timer=p.timed?(p.opts?12:9):0;$('qtimer').textContent=p.timed?`Speed round: ${quiz.timer} seconds`:'';
+  const limit=TEAM_CLASS&&+TEAM_CLASS.timeLimit||0;quiz.timer=limit>0?limit:p.timed?(p.opts?12:9):0;$('qtimer').textContent=quiz.timer?`${limit>0?'Time':'Speed round'}: ${quiz.timer} seconds`:'';
   [...$('qdots').children].forEach((d,i)=>d.className=quiz.res[i]===undefined?'':quiz.res[i]?'ok':'no');
 }
 function choose(o){
@@ -1475,6 +1479,7 @@ function submit(timeout){
   if(ok)add(100);
   if(p.opts)for(const b of $('choices').children)b.className=b.dataset.o===p.a?'yes':b.dataset.o===quiz.ans&&!timeout?'nope':'';
   quiz.lock=true;quiz.res.push(ok);
+  if(TEAM_CLASS&&window.TeacherPack)TeacherPack.record('team',{item:p.q,correct:ok?1:0,answer:p.opts?quiz.ans:quiz.ans});
   if(ok){quiz.right++;snd.right();$('qfb').textContent='Correct!';$('qfb').style.color='#7dffa8'}
   else{mistakes++;snd.wrong();$('qfb').textContent=(timeout?'Too slow! ':'Wrong! ')+'It was '+p.a+(/[.]$/.test(p.a)?'':'.');$('qfb').style.color='#ff8b8b';
     const b=$('qboard');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
@@ -1632,7 +1637,7 @@ function showMenu(){
   state='title';
   for(const id of ['over','win','pause','quiz'])$(id).classList.add('hidden');
   $('hud').classList.add('off');$('danger').style.opacity=0;view.style.transform='';
-  $('levels').innerHTML=LEVELS.map((l,i)=>`<button data-l="${i}" ${i>=unlocked?'disabled':''}><b>${i+1}. ${l.name}</b><span>${i>=unlocked?'Locked: escape level '+i+' first':l.blurb}</span></button>`).join('');
+  const open=TEAM_CLASS?LEVELS.length:unlocked;$('levels').innerHTML=LEVELS.map((l,i)=>`<button data-l="${i}" ${i>=open?'disabled':''}><b>${i+1}. ${l.name}</b><span>${i>=open?'Locked: escape level '+i+' first':l.blurb}</span></button>`).join('');
   $('title').classList.remove('hidden');
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)start(+b.dataset.l)});
@@ -1735,9 +1740,14 @@ function loop(t){
   if(state!=='scare')render();
   drawMini();
 }
+window.TeamOliverApply=s=>{TEAM_CLASS=s||null;if(TEAM_CLASS&&TEAM_CLASS.subject&&TEAM_CLASS.subject!=='keep'){subject=TEAM_CLASS.subject;showSubject()}showMenu()};
 resize();loadLevel(0);showMenu();requestAnimationFrame(loop);
 }
 </script>
+<script src="/games/config.js" defer></script>
+<script src="/games/teacher-pack.js" defer></script>
+<script src="/games/teacher.js" defer></script>
+<script src="teacher-game.js" defer></script>
 </div><!--lga-stage-->
 <section id="lga-about">
 <img src="https://jvea03.github.io/games/art/team.webp" alt="Team Oliver&#x27;s Classroom Adventure cover art" width="900" height="675">
